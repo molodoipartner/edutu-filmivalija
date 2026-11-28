@@ -5,62 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Filmimaailm - Meeleolu Küsitlus</title>
     <link rel="stylesheet" href="style.css">
+    <script src="films.js" defer></script>
+    <script src="kysitlus.js" defer></script>
 </head>
 <body>
 
     <h1>Milline on sinu meeleolu täna?</h1>
     <p>Vasta viiele lihtsale küsimusele ja me soovitame sulle selleks õhtuks täiuslikku filmi!</p>
 
-    <form id="filmiklusitlus">
+    <form id="filmiklusitlus" action="tulemus.html">
+        <noscript>Filmi valimiseks luba brauseris JavaScript.</noscript>
 
         <!-- 1. KÜSIMUS -->
         <h2>1. Milline tunne sind praegu kõige rohkem valdab?</h2>
         <p>
-            <label><input type="radio" name="q1" value="F,C"> ☀️ Kerge ja rõõmus, tahaks lihtsalt nautida</label><br>
-            <label><input type="radio" name="q1" value="R,S"> 💗 Unistav ja veidi romantiline</label><br>
-            <label><input type="radio" name="q1" value="M,T"> 🌀 Rahutu ja uudishimulik, tahaks midagi põnevat</label><br>
-            <label><input type="radio" name="q1" value="H,A"> 🌙 Salapärane ja veidi sünge meeleolu</label>
+            <label><input type="radio" name="q1" value="helge,naljakas" id="q1-valik" required> ☀️ Kerge ja rõõmus, tahaks lihtsalt nautida</label><br>
+            <label><input type="radio" name="q1" value="romantiline,liigutav"> 💗 Unistav ja veidi romantiline</label><br>
+            <label><input type="radio" name="q1" value="mõistatuslik,pingeline"> 🌀 Rahutu ja uudishimulik, tahaks midagi põnevat</label><br>
+            <label><input type="radio" name="q1" value="hirmutav,mõtlemapanev"> 🌙 Salapärane ja veidi sünge meeleolu</label>
         </p>
 
         <!-- 2. KÜSIMUS -->
         <h2>2. Mida sa täna ühelt filmilt ootad?</h2>
         <p>
-            <label><input type="radio" name="q2" value="C,F"> 😂 Midagi naljakat, mis paneks mind naerma</label><br>
-            <label><input type="radio" name="q2" value="S,R"> 🥺 Midagi südamlikku, mis tooks pisara silma</label><br>
-            <label><input type="radio" name="q2" value="T,H"> 🔥 Põnevust, pinget ja parajat adrenaliini</label><br>
-            <label><input type="radio" name="q2" value="M,A"> 🧠 Midagi kaasahaaravat, mis paneks mõtlema või imetlema</label>
+            <label><input type="radio" name="q2" value="naljakas,helge" id="q2-valik" required> 😂 Midagi naljakat, mis paneks mind naerma</label><br>
+            <label><input type="radio" name="q2" value="liigutav,romantiline"> 🥺 Midagi südamlikku, mis tooks pisara silma</label><br>
+            <label><input type="radio" name="q2" value="pingeline,hirmutav"> 🔥 Põnevust, pinget ja parajat adrenaliini</label><br>
+            <label><input type="radio" name="q2" value="mõistatuslik,mõtlemapanev"> 🧠 Midagi kaasahaaravat, mis paneks mõtlema või imetlema</label>
         </p>
 
         <!-- 3. KÜSIMUS -->
         <h2>3. Milline filmiõhtu kõlab sulle kõige paremini?</h2>
         <p>
-            <label><input type="radio" name="q3" value="R,F"> 🥰 Mõnus õhtu kellegi kalliga, hea filmi seltsis</label><br>
-            <label><input type="radio" name="q3" value="S,A"> 🌧️ Vihmane õhtu, tekk ümber ja film täiesti omaette nautimiseks</label><br>
-            <label><input type="radio" name="q3" value="H,T"> 👻 Pime tuba, tuled kustus ja närvikõdi garanteeritud</label><br>
-            <label><input type="radio" name="q3" value="M,A"> 🎬 Midagi tavapärasest erinevat, mis paneks ka ajurakud tööle</label>
+            <label><input type="radio" name="q3" value="romantiline,helge" id="q3-valik" required> 🥰 Mõnus õhtu kellegi kalliga, hea filmi seltsis</label><br>
+            <label><input type="radio" name="q3" value="liigutav,mõtlemapanev"> 🌧️ Vihmane õhtu, tekk ümber ja film täiesti omaette nautimiseks</label><br>
+            <label><input type="radio" name="q3" value="hirmutav,pingeline"> 👻 Pime tuba, tuled kustus ja närvikõdi garanteeritud</label><br>
+            <label><input type="radio" name="q3" value="mõistatuslik,mõtlemapanev"> 🎬 Midagi tavapärasest erinevat, mis paneks ka ajurakud tööle</label>
         </p>
 
         <!-- 4. KÜSIMUS -->
         <h2>4. Kui sinu praegune tuju oleks ilm, siis milline see oleks?</h2>
         <p>
-            <label><input type="radio" name="q4" value="F,C"> ☀️ Soe päikesepaiste ja selge taevas</label><br>
-            <label><input type="radio" name="q4" value="R,A"> 🌅 Mahe päikeseloojang ja romantiline õhkkond</label><br>
-            <label><input type="radio" name="q4" value="T,M"> ⛈️ Äikesetorm ja õhus tuntav pinge</label><br>
-            <label><input type="radio" name="q4" value="H,S"> 🌫️ Udu, hämarus ja salapärane vaikus</label>
+            <label><input type="radio" name="q4" value="helge,naljakas" id="q4-valik" required> ☀️ Soe päikesepaiste ja selge taevas</label><br>
+            <label><input type="radio" name="q4" value="romantiline,mõtlemapanev"> 🌅 Mahe päikeseloojang ja romantiline õhkkond</label><br>
+            <label><input type="radio" name="q4" value="pingeline,mõistatuslik"> ⛈️ Äikesetorm ja õhus tuntav pinge</label><br>
+            <label><input type="radio" name="q4" value="hirmutav,liigutav"> 🌫️ Udu, hämarus ja salapärane vaikus</label>
         </p>
 
         <!-- 5. KÜSIMUS -->
         <h2>5. Kuidas sa täna filmi vaataksid?</h2>
         <p>
-            <label><input type="radio" name="q5" value="C,F"> 🍿 Sõpradega, et saaks korralikult naerda</label><br>
-            <label><input type="radio" name="q5" value="S,R"> 🥹 Üksi, et saaks rahulikult emotsioonidesse sukelduda</label><br>
-            <label><input type="radio" name="q5" value="H,T"> 😱 Sõpradega, et koos hirmust kiljuda</label><br>
-            <label><input type="radio" name="q5" value="A,M"> 🌌 Üksi, et nautida midagi erilist ja teistsugust</label>
+            <label><input type="radio" name="q5" value="naljakas,helge" id="q5-valik" required> 🍿 Sõpradega, et saaks korralikult naerda</label><br>
+            <label><input type="radio" name="q5" value="liigutav,romantiline"> 🤪 Üksi, et saaks rahulikult emotsioonidesse sukelduda</label><br>
+            <label><input type="radio" name="q5" value="hirmutav,pingeline"> 😱 Sõpradega, et koos hirmust kiljuda</label><br>
+            <label><input type="radio" name="q5" value="mõtlemapanev,mõistatuslik"> 🌌 Üksi, et nautida midagi erilist ja teistsugust</label>
         </p>
 
-        <br>
-        <!-- Nupp tulemuse saamiseks -->
-        <button type="button" onclick="alert('siit arvutab süsteem sinu vastuste põhjal tulemuse...')">Vaata tulemust!</button>
+        <div class="quiz-footer">
+            <div class="ai-settings">
+                <label for="recommendation">Kuidas soovid filmi valida?</label>
+                <select id="recommendation" name="ai" aria-describedby="recommendation-help">
+                    <option value="offline" selected>Ilma internetita · $0</option>
+                    <optgroup label="Veebis · tehisintellekt">
+                        <option value="openai/gpt-4.1-mini">GPT-4.1 mini · ≈ $0,0036</option>
+                        <option value="openai/gpt-4.1">GPT-4.1 · ≈ $0,018</option>
+                        <option value="openai/gpt-5.4">GPT-5.4 · ≈ $0,026</option>
+                    </optgroup>
+                </select>
+                <p id="recommendation-help">Hind on ühe soovituse kohta. Kui valid tehisintellekti, saadame sinu viis vastust OpenRouterile.</p>
+            </div>
+            <div class="quiz-actions">
+                <p id="quiz-progress" hidden>
+                    <span role="status"></span>
+                    <a hidden>Esimene vastamata küsimus</a>
+                </p>
+                <!-- Nupp tulemuse saamiseks -->
+                <button type="submit">Vaata tulemust!</button>
+            </div>
+        </div>
     </form>
 
     <br><br>

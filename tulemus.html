@@ -5,30 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Filmimaailm - Sinu filmisoovitus</title>
     <link rel="stylesheet" href="style.css">
+    <script src="films.js" defer></script>
+    <script src="tulemus.js" defer></script>
 </head>
 <body>
 
     <main class="tulemuse-leht">
 
         <h1>Sinu filmisoovitus</h1>
-        <p>Leidsime sulle filmi, mis sobib sinu tänase meeleoluga!</p>
+        <p id="message">Filmisoovituse saamiseks vasta viiele küsimusele.</p>
 
-        <!-- Filmisoovituse kaart -->
-        <div class="tulemuse-kaart">
-
-            <img src="images/inception.jpg" alt="Inceptioni filmiplakat">
-
-            <div class="tulemuse-info">
-                <h2>Inception</h2>
-                <p>Žanr: Ulme, põnevus</p>
-                <p>
-                    Film räägib mehest, kes suudab siseneda
-                    teiste inimeste unenägudesse. Teda ootab
-                    ees keeruline ja ohtlik ülesanne.
-                </p>
-            </div>
-
-        </div>
+        <template id="film-card">
+            <article class="tulemuse-kaart">
+                <img alt="">
+                <div class="tulemuse-info">
+                    <h2></h2>
+                    <p class="details"></p>
+                    <p class="description"></p>
+                    <p class="tags"></p>
+                </div>
+            </article>
+        </template>
 
         <!-- Nupud -->
         <div class="tulemuse-nupud">
