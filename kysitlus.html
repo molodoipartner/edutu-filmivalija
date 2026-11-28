@@ -64,7 +64,7 @@
         <div class="quiz-footer">
             <div class="ai-settings">
                 <label for="recommendation">Kuidas soovid filmi valida?</label>
-                <select id="recommendation" name="ai" aria-describedby="recommendation-help">
+                <select id="recommendation" name="ai">
                     <option value="offline" selected>Ilma internetita · $0</option>
                     <optgroup label="Veebis · tehisintellekt">
                         <option value="openai/gpt-4.1-mini">GPT-4.1 mini · ≈ $0,0036</option>
@@ -72,13 +72,10 @@
                         <option value="openai/gpt-5.4">GPT-5.4 · ≈ $0,026</option>
                     </optgroup>
                 </select>
-                <p id="recommendation-help">Hind on ühe soovituse kohta. Kui valid tehisintellekti, saadame sinu viis vastust OpenRouterile.</p>
+                <p id="recommendation-help" hidden>Hind on ühe soovituse kohta. Saadame sinu viis vastust OpenRouterile, et mudel saaks filmi soovitada.</p>
             </div>
             <div class="quiz-actions">
-                <p id="quiz-progress" hidden>
-                    <span role="status"></span>
-                    <a hidden>Esimene vastamata küsimus</a>
-                </p>
+                <p id="quiz-progress" role="status"></p>
                 <!-- Nupp tulemuse saamiseks -->
                 <button type="submit">Vaata tulemust!</button>
             </div>

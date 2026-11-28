@@ -1,4 +1,4 @@
-// Filmi ID on lingis, et lehe värskendamisel jääks valitud film samaks.
+// Loen filmi ID lingist, et lehe värskendamisel jääks tulemus samaks.
 const params = new URLSearchParams(window.location.search);
 const message = document.querySelector("#message");
 const film = films.find(item => item.id === params.get("film"));
@@ -25,6 +25,13 @@ if (film) {
     card.querySelector(".details").textContent = [film.year, film.genre, ...film.moods].join(" · ");
     card.querySelector(".description").textContent = film.description;
     card.querySelector(".tags").textContent = "Teemad: " + film.tags.join(", ");
+    const alternative = films.find(item => item.id === params.get("alternative"));
+    if (alternative && alternative.id !== film.id) {
+        const link = card.querySelector(".alternative");
+        // Panen linki ainult teise filmi ID, sest mudeli põhjendus käis esimese filmi kohta.
+        link.href = "tulemus.html?" + new URLSearchParams({ film: alternative.id });
+        link.hidden = false;
+    }
     message.after(card);
 } else if (params.has("film")) {
     message.textContent = "Seda filmi kataloogis ei ole. Uue soovituse saad küsimustikust.";

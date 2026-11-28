@@ -1,13 +1,13 @@
 const form = document.querySelector("#filmiklusitlus");
 const progress = document.querySelector("#quiz-progress");
-const statusText = progress.querySelector('[role="status"]');
-const nextQuestion = progress.querySelector("a");
+const modeSelect = form.elements.ai;
+const modelHelp = document.querySelector("#recommendation-help");
 const submitButton = form.querySelector('button[type="submit"]');
 const defaultLabel = submitButton.textContent;
 const questionCount = form.querySelectorAll("input[required]").length;
 
-// Iga vastusega saavad kaks meeleolu punkti. Viigi korral valime filmi loosiga.
-function chooseFilm(answers) {
+// Annan mõlemale vastuses olevale meeleolule punkti. Viigi korral loosin filmi parimate seast.
+function chooseFilm(answers, excludedId) {
     const votes = {};
     for (const answer of Object.values(answers)) {
         for (const mood of answer.split(",")) {
@@ -18,6 +18,7 @@ function chooseFilm(answers) {
     let bestScore = -1;
     let bestFilms = [];
     for (const film of films) {
+        if (film.id === excludedId) continue;
         const score = film.moods.reduce((sum, mood) => sum + (votes[mood] || 0), 0);
         if (score > bestScore) {
             bestScore = score;
@@ -28,7 +29,7 @@ function chooseFilm(answers) {
     return bestFilms[Math.floor(Math.random() * bestFilms.length)];
 }
 
-// Päring läheb meie serveri kaudu, et OpenRouteri võti jääks serverisse.
+// Saadan päringu meie serveri kaudu, et OpenRouteri võti jääks ainult serverisse.
 async function askModel(answers, model) {
     const response = await fetch("https://edutu-filmivalija-ai-artur.fly.dev/browser/recommend", {
         method: "POST",
@@ -39,6 +40,7 @@ async function askModel(answers, model) {
     if (!response.ok) throw new Error("Soovitust ei saanud küsida.");
 
     const result = await response.json();
+    // Kontrollin filmi ID-d ka siin, sest kaardi ja plakati võtan brauseri kataloogist.
     if (result.model !== model || !films.some(film => film.id === result.film) ||
         typeof result.reason !== "string" || !result.reason.trim() || result.reason.length > 500) {
         throw new Error("Vigane soovitus.");
@@ -47,19 +49,18 @@ async function askModel(answers, model) {
 }
 
 function updateProgress() {
-    if (submitButton.disabled) return;
-
     const answered = form.querySelectorAll("input:checked").length;
-    const firstMissing = form.querySelector("input[required]:invalid");
-    statusText.textContent = `Vastatud ${answered} / ${questionCount}.`;
-    nextQuestion.hidden = !firstMissing;
-    if (firstMissing) {
-        nextQuestion.href = "#" + firstMissing.id;
-    }
-    progress.hidden = false;
+    progress.textContent = `Vastatud ${answered} / ${questionCount}.`;
+}
+
+function updateModelHelp() {
+    modelHelp.hidden = modeSelect.value === "offline";
+    if (modelHelp.hidden) modeSelect.removeAttribute("aria-describedby");
+    else modeSelect.setAttribute("aria-describedby", modelHelp.id);
 }
 
 form.addEventListener("change", updateProgress);
+modeSelect.addEventListener("change", updateModelHelp);
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -68,9 +69,9 @@ form.addEventListener("submit", async (event) => {
     const { ai: model, ...answers } = Object.fromEntries(new FormData(form));
     const result = new URLSearchParams();
     if (model !== "offline") {
+        // Lukustan nupu vastuse ootamise ajaks, et topeltklõps ei tekitaks kahte tasulist päringut.
         submitButton.disabled = true;
         submitButton.textContent = "Ootan soovitust…";
-        statusText.textContent = "Tehisintellekt valib filmi…";
         try {
             const recommendation = await askModel(answers, model);
             result.set("film", recommendation.film);
@@ -84,12 +85,16 @@ form.addEventListener("submit", async (event) => {
     if (!result.has("film")) {
         result.set("film", chooseFilm(answers).id);
     }
+    // Teise filmi valin samade vastuste põhjal kohapeal, et mudelilt poleks vaja uuesti küsida.
+    const alternative = chooseFilm(answers, result.get("film"));
+    if (alternative) result.set("alternative", alternative.id);
     window.location.assign("tulemus.html?" + result);
 });
 
-// Tagasi tulles võib brauser taastada ankeedi koos lukustatud nupuga.
+// Tagasi tulles teen nupu uuesti aktiivseks, sest brauser võib taastada selle ooteoleku.
 window.addEventListener("pageshow", () => {
     submitButton.disabled = false;
     submitButton.textContent = defaultLabel;
     updateProgress();
+    updateModelHelp();
 });

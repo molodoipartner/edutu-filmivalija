@@ -289,6 +289,12 @@ body > p:first-of-type {
         display: block;
     }
 
+    /* Jätame selgitusele ruumi, et tulemuse nupp režiimi vahetades ei liiguks. */
+    #recommendation-help[hidden] {
+        display: block;
+        visibility: hidden;
+    }
+
     .ai-settings {
         border-left: 0;
         border-bottom: 1px solid #404040;
