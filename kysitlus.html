@@ -56,29 +56,15 @@
         <h2>5. Kuidas sa täna filmi vaataksid?</h2>
         <p>
             <label><input type="radio" name="q5" value="naljakas,helge" id="q5-valik" required> 🍿 Sõpradega, et saaks korralikult naerda</label><br>
-            <label><input type="radio" name="q5" value="liigutav,romantiline"> 🤪 Üksi, et saaks rahulikult emotsioonidesse sukelduda</label><br>
+            <label><input type="radio" name="q5" value="liigutav,romantiline"> 👻 Üksi, et saaks rahulikult emotsioonidesse sukelduda</label><br>
             <label><input type="radio" name="q5" value="hirmutav,pingeline"> 😱 Sõpradega, et koos hirmust kiljuda</label><br>
             <label><input type="radio" name="q5" value="mõtlemapanev,mõistatuslik"> 🌌 Üksi, et nautida midagi erilist ja teistsugust</label>
         </p>
 
         <div class="quiz-footer">
-            <div class="ai-settings">
-                <label for="recommendation">Kuidas soovid filmi valida?</label>
-                <select id="recommendation" name="ai">
-                    <option value="offline" selected>Ilma internetita · $0</option>
-                    <optgroup label="Veebis · tehisintellekt">
-                        <option value="openai/gpt-4.1-mini">GPT-4.1 mini · ≈ $0,0036</option>
-                        <option value="openai/gpt-4.1">GPT-4.1 · ≈ $0,018</option>
-                        <option value="openai/gpt-5.4">GPT-5.4 · ≈ $0,026</option>
-                    </optgroup>
-                </select>
-                <p id="recommendation-help" hidden>Hind on ühe soovituse kohta. Saadame sinu viis vastust OpenRouterile, et mudel saaks filmi soovitada.</p>
-            </div>
-            <div class="quiz-actions">
-                <p id="quiz-progress" role="status"></p>
-                <!-- Nupp tulemuse saamiseks -->
-                <button type="submit">Vaata tulemust!</button>
-            </div>
+            <p id="quiz-progress" role="status"></p>
+            <!-- Nupp tulemuse saamiseks -->
+            <button type="submit">Vaata tulemust!</button>
         </div>
     </form>
 

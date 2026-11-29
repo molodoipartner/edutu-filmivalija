@@ -4,18 +4,7 @@ const message = document.querySelector("#message");
 const film = films.find(item => item.id === params.get("film"));
 
 if (film) {
-    const modelNames = {
-        "openai/gpt-4.1-mini": "GPT-4.1 mini",
-        "openai/gpt-4.1": "GPT-4.1",
-        "openai/gpt-5.4": "GPT-5.4"
-    };
     message.textContent = "Sinu vastuste põhjal valitud film.";
-    if (params.get("mode") === "ai" && params.get("reason")) {
-        const name = modelNames[params.get("model")] || "Tehisintellekt";
-        message.textContent = name + " soovitus. " + params.get("reason").slice(0, 500);
-    } else if (params.get("mode") === "fallback") {
-        message.textContent = "Tehisintellekti soovitust ei saanud. Filmi valis sinu vastuste põhjal tavaline filmivalija.";
-    }
 
     const card = document.querySelector("#film-card").content.cloneNode(true);
     const poster = card.querySelector("img");
@@ -25,11 +14,21 @@ if (film) {
     card.querySelector(".details").textContent = [film.year, film.genre, ...film.moods].join(" · ");
     card.querySelector(".description").textContent = film.description;
     card.querySelector(".tags").textContent = "Teemad: " + film.tags.join(", ");
-    const alternative = films.find(item => item.id === params.get("alternative"));
-    if (alternative && alternative.id !== film.id) {
+    let matches;
+    try {
+        matches = JSON.parse(sessionStorage.getItem("filmivalik"));
+    } catch {
+        // Kohaliku HTML-faili avamisel võib brauser salvestusruumi piirata.
+    }
+    if (!Array.isArray(matches) || !matches.includes(film.id)) {
+        // Otse lingist tulles lähtun avatud filmi meeleoludest.
+        matches = films.filter(item => item.moods.some(mood => film.moods.includes(mood)))
+                       .map(item => item.id);
+    }
+    if (matches.length > 1) {
+        const next = matches[(matches.indexOf(film.id) + 1) % matches.length];
         const link = card.querySelector(".alternative");
-        // Panen linki ainult teise filmi ID, sest mudeli põhjendus käis esimese filmi kohta.
-        link.href = "tulemus.html?" + new URLSearchParams({ film: alternative.id });
+        link.href = "tulemus.html?" + new URLSearchParams({ film: next });
         link.hidden = false;
     }
     message.after(card);

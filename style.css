@@ -201,62 +201,18 @@ body > p:first-of-type {
 /* Tulemuse nupp */
 
 .quiz-footer {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
     border-top: 1px solid #404040;
     margin-top: 3rem;
     padding-top: 2rem;
 }
 
-.ai-settings {
-    grid-column: 2;
-    grid-row: 1;
-    border-left: 1px solid #404040;
-    padding-left: 2rem;
-}
-
-.quiz-actions p {
+.quiz-footer p {
     margin: 0;
-}
-
-.ai-settings p {
-    color: #ccc;
-    margin: .5rem 0;
-}
-
-.ai-settings label {
-    display: block;
-    margin: 0 0 .5rem;
-    font-weight: bold;
-}
-
-.ai-settings select {
-    width: 100%;
-    color-scheme: dark;
-    font: inherit;
-    padding: .5rem;
-    border: 1px solid #686868;
-    border-radius: .5rem;
-    background: #202020;
-    color: #f5f1e8;
-}
-
-.quiz-actions {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
 }
 
 #filmiklusitlus button {
     padding: 14px 28px;
     margin-top: 20px;
-}
-
-#filmiklusitlus button:disabled {
-    background: #444;
-    color: #eee;
-    cursor: wait;
 }
 
 /* Küsimustiku telefonivaade */
@@ -285,22 +241,6 @@ body > p:first-of-type {
         width: 100%;
     }
 
-    .quiz-footer {
-        display: block;
-    }
-
-    /* Jätame selgitusele ruumi, et tulemuse nupp režiimi vahetades ei liiguks. */
-    #recommendation-help[hidden] {
-        display: block;
-        visibility: hidden;
-    }
-
-    .ai-settings {
-        border-left: 0;
-        border-bottom: 1px solid #404040;
-        padding: 0 0 1.5rem;
-        margin-bottom: 1.5rem;
-    }
 }
 
 /* Filmisoovituse leht */
