@@ -21,9 +21,9 @@ Katsetasime ka tehisintellektiga soovitusi, aga lõpuks valisime lihtsama lahend
 
 ## Koostööreeglid
 
-- Osaleme rühma kohtumistel.
-- Täidame ülesanded kokkulepitud tähtajaks.
-- Oleme kursis tehtud töö ja tähtaegadega.
-- Aitame vajadusel üksteist.
-- Väljendame eriarvamusi ja kuulame teisi.
-- Kirjutame otsused ja ülesannete muudatused ühisesse vestlusesse.
+-> Osaleme rühma kohtumistel.
+-> Täidame ülesanded kokkulepitud tähtajaks.
+-> Oleme kursis tehtud töö ja tähtaegadega.
+-> Aitame vajadusel üksteist.
+-> Väljendame eriarvamusi ja kuulame teisi.
+-> Kirjutame otsused ja ülesannete muudatused ühisesse vestlusesse.
