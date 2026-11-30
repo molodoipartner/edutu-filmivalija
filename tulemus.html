@@ -4,26 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Filmimaailm - Sinu filmisoovitus</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="films.js" defer></script>
-    <script src="tulemus.js" defer></script>
+    <link rel="stylesheet" href="css/yldine.css">
+    <link rel="stylesheet" href="css/tulemus.css">
+    <script src="js/filmid.js" defer></script>
+    <script src="js/tulemus.js" defer></script>
 </head>
 <body>
 
     <main class="tulemuse-leht">
 
         <h1>Sinu filmisoovitus</h1>
-        <p id="message">Filmisoovituse saamiseks vasta viiele küsimusele.</p>
+        <p id="teade">Filmisoovituse saamiseks vasta viiele küsimusele.</p>
 
-        <template id="film-card">
+        <template id="filmikaart">
             <article class="tulemuse-kaart">
                 <img alt="">
                 <div class="tulemuse-info">
                     <h2></h2>
-                    <p class="details"></p>
-                    <p class="description"></p>
-                    <p class="tags"></p>
-                    <a class="alternative" hidden>Vaata teist sobivat filmi</a>
+                    <p class="andmed"></p>
+                    <p class="kirjeldus"></p>
+                    <p class="marksonad"></p>
+                    <a class="jargmine-film" hidden>Vaata teist sobivat filmi</a>
                 </div>
             </article>
         </template>
